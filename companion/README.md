@@ -48,6 +48,27 @@ python -B companion/run.py gallery --figure-dir build/companion-second/figures -
 
 The wrapper checks exact Python, NumPy, SciPy and Matplotlib versions, sets one BLAS/OMP thread before loading numerical libraries, verifies inputs, and refuses to overwrite an existing output directory. The requirements file also fixes plotting dependency versions. This presentation environment does not replace the stricter platform/BLAS identity checks of the numerical producers and readers.
 
+## R1 supplemental tables
+
+From the repository root, in the Linux/WSL environment in [Quick start](#quick-start), run
+
+```sh
+python -B companion/run.py r1-tables --output build/r1-tables
+```
+
+The command reads the public September numerical baseline and writes two CSVs to a new directory. Both tables use the precision printed in the R1 supplement.
+
+Download the [two-power fits for Table IX](tables/r1/table_ix_potts_two_power_fits.csv) and the [weight ratios and conditional intervals for Table XV](tables/r1/table_xv_potts_r21.csv). The published CSVs use the same inputs and rounding rules as the reconstruction command.
+
+| Output | Inputs and calculation |
+| --- | --- |
+| `table_ix_potts_two_power_fits.csv` (Table IX, rows 4 and 5) | The [full-precision Table V inputs](../baseline/data/figure-inputs/potts_outcome_aware_fss.csv) provide one `midpoint` per size with `primary_fit=True`. Each integer size has equal weight. The [free-intercept fit](../baseline/software/src/cc_repro/_resources/original/scripts/analysis/derive_potts_theory_guided_7over5.py#L74) uses $c+aL^{-4/5}+bL^{-7/5}$ over $L=6,\ldots,14$ and $L=10,\ldots,14$. The columns give the model, size limits, number of sizes, intercept $c$, and $\mathrm{RMSE}=\sqrt{\sum_i e_i^2/n}$ for that window. These two fits check sensitivity to the size window. |
+| `table_xv_potts_r21.csv` (Table XV) | The [three archived Potts receipts](../baseline/producers/0.5.0.dev0/src/cc_repro/_resources/historical/cc215/repro/evidence/potts_tail_calibration/) supply the 256-state rung at $L=12,13,14$. The [ranking routine](../baseline/software/src/cc_repro/_resources/original/scripts/analysis/derive_projector_response_enclosures.py#L191) gives the projected response masses and the omitted-weight bound. The columns give $L$, the second-to-first ratio, its lower and upper bounds, signed deviations from the full CFT and odd-ladder predictions, and the upper bound on total omitted weight. |
+
+For Table XV, the code checks two inequalities at each size. The largest weight's lower bound must exceed the second weight's upper bound. The second weight's lower bound must exceed every other retained upper bound (ranks three and below) and the upper bound on the total omitted weight. Together these checks establish the first two ranks under the archived assumptions of valid intervals and correctly identified, complete spectral groups.
+
+The response masses give the ratio interval $[r_2^-/r_1^+,\,r_2^+/r_1^-]$. The unrounded midpoint gives `r21` and the signed differences `delta_cft` ($R_{21}-64/1225$) and `delta_odd` ($R_{21}-3^{-12/5}$). The CSV rounds the endpoints outward to 12 decimal places and the omitted-weight bound upward to four significant figures.
+
 ## What is computed
 
 Figures 1, 2, 3, 6 and S1 evaluate the existing analytic formulas or

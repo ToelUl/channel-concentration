@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify public inputs, render the frozen figure implementation, or build a gallery."""
+"""Verify public inputs, render figures, build a gallery, or reproduce the R1 Potts tables."""
 from __future__ import annotations
 
 import argparse
@@ -435,6 +435,8 @@ def main():
     p.add_argument('--mode',choices=['fast','publication'],default='publication')
     p.add_argument('--output',type=Path,default=REPO/'build/companion')
     p.add_argument('--fig',nargs='+',metavar='SELECTOR',help='Only render the selected figures')
+    p=sub.add_parser('r1-tables',help='Reproduce the R1 Potts fits (Table IX) and rank ratios (Table XV)')
+    p.add_argument('--output',type=Path,default=REPO/'build/r1-tables',help='New directory for the two CSVs')
     p=sub.add_parser('gallery',help='Build a minimal seven-page LaTeX figure gallery')
     p.add_argument('--figure-dir',type=Path,default=REPO/'build/companion/figures')
     p.add_argument('--output',type=Path,default=REPO/'build/gallery')
@@ -448,6 +450,13 @@ def main():
             if args.receipt: write(args.receipt,result)
             print(json.dumps(result,indent=2))
         elif args.command=='render': render(args)
+        elif args.command=='r1-tables':
+            from r1_tables import calculate_tables, write_tables
+            tables = calculate_tables()
+            output = fresh_output(args.output)
+            write_tables(output, tables)
+            for filename, _, rows in tables:
+                print(f'{output / filename} ({len(rows)} rows)')
         else: gallery(args)
     except (ValueError,FileExistsError,RuntimeError) as error:
         parser.exit(1,str(error)+'\n')

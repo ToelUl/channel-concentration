@@ -29,11 +29,12 @@ jobs:
           python -B baseline/tools/verify_release.py
           python -B companion/run.py verify
           python -B tools/check_public_docs.py
-          python -B -m unittest discover -s companion/tests -v
       - name: Install the separate pinned presentation dependencies
         run: |
           python -B -m pip install --no-compile -r companion/requirements.txt
           python -B -m pip check
+      - name: Test the companion commands and R1 Potts tables
+        run: python -B -m unittest discover -s companion/tests -v
       - name: Render and check seven figures
         run: python -B companion/run.py render
       - name: Check a selected interacting figure and seeded coordinate failures

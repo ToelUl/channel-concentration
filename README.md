@@ -25,6 +25,7 @@ Documentation added later on `main` does not move or modify that tag.
 | Task | Start here |
 | --- | --- |
 | Trace a result from the paper | [Figure guide](docs/FIGURE_GUIDE.md) |
+| Reproduce the R1 Potts fits and rank ratios in supplemental Tables IX and XV | `python -B companion/run.py r1-tables --output build/r1-tables` · [Inputs and CSV columns](companion/README.md#r1-supplemental-tables) |
 | Find or regenerate a particular figure | [Companion commands](companion/README.md) and `python -B companion/run.py describe 4` |
 | Inspect the numerical evidence | [Evidence classes](docs/EVIDENCE_MAP.md) and [baseline overview](docs/BASELINE.md) |
 | Check files or run bounded scientific checks | [Verification scope](docs/VERIFICATION.md) and the supported commands below |
